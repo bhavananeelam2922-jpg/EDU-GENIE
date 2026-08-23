@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduGenie - AI Learning Assistant</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">🧠 EduGenie</div>
+
+        <div class="tagline">
+            Your AI-Powered Learning Assistant
+        </div>
+    </header>
+
+
+    <main class="container">
+
+    <section class="hero">
+
+        <h1>Learn Smarter with EduGenie</h1>
+
+        <p>
+            Your AI-powered learning assistant for
+            smarter and easier learning.
+        </p>
+
+    </section>
+
+
+    <section class="modes-card">
+
+        <h2>🎯 Choose a Learning Mode</h2>
+
+        <div class="modes">
+
+            <button class="mode-button active"
+                    onclick="selectMode('question')">
+                🧠 Ask Question
+            </button>
+
+            <button class="mode-button"
+                    onclick="selectMode('explain')">
+                📖 Explain Concept
+            </button>
+
+            <button class="mode-button"
+                    onclick="selectMode('quiz')">
+                📝 Generate Quiz
+            </button>
+
+            <button class="mode-button"
+                    onclick="selectMode('summary')">
+                📄 Summarize
+            </button>
+
+            <button class="mode-button"
+                    onclick="selectMode('roadmap')">
+                🗺️ Learning Roadmap
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section class="ask-card">
+
+        <h2 id="mode-title">🧠 Ask EduGenie</h2>
+
+        <p id="mode-description">
+            Ask any educational question and get an
+            AI-powered answer.
+        </p>
+
+        <textarea
+            id="question"
+            placeholder="Example: Explain cloud computing in simple words..."
+        ></textarea>
+
+        <button onclick="askQuestion()" class="generate-button">
+            Ask EduGenie
+        </button>
+
+    </section>
+
+
+    <section class="answer-card">
+
+        <h2>📚 AI Response</h2>
+
+        <div id="answer">
+            Your AI-generated response will appear here...
+        </div>
+
+    </section>
+
+</main>
+
+
+    <footer>
+        <p>EduGenie © 2026 | AI-Powered Learning Assistant</p>
+    </footer>
+
+
+    <script>
+
+let currentMode = "question";
+
+
+function selectMode(mode) {
+
+    currentMode = mode;
+
+    const title =
+        document.getElementById("mode-title");
+
+    const description =
+        document.getElementById("mode-description");
+
+    const question =
+        document.getElementById("question");
+
+    const button =
+        document.querySelector(".generate-button");
+
+    const modeButtons =
+        document.querySelectorAll(".mode-button");
+
+
+    modeButtons.forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+
+    event.target.classList.add("active");
+
+
+    if (mode === "question") {
+
+        title.innerHTML =
+            "🧠 Ask EduGenie";
+
+        description.innerHTML =
+            "Ask any educational question and get an AI-powered answer.";
+
+        question.placeholder =
+            "Example: What is cloud computing?";
+
+        button.innerHTML =
+            "Ask EduGenie";
+    }
+
+
+    else if (mode === "explain") {
+
+        title.innerHTML =
+            "📖 Explain a Concept";
+
+        description.innerHTML =
+            "Enter a topic and EduGenie will explain it simply.";
+
+        question.placeholder =
+            "Example: Explain virtualization.";
+
+        button.innerHTML =
+            "Explain Concept";
+    }
+
+
+    else if (mode === "quiz") {
+
+        title.innerHTML =
+            "📝 Generate Quiz";
+
+        description.innerHTML =
+            "Enter a topic and generate a quiz for practice.";
+
+        question.placeholder =
+            "Example: Generate a quiz on Pythagoras theorem.";
+
+        button.innerHTML =
+            "Generate Quiz";
+    }
+
+
+    else if (mode === "summary") {
+
+        title.innerHTML =
+            "📄 Summarize Text";
+
+        description.innerHTML =
+            "Paste educational text and EduGenie will summarize it.";
+
+        question.placeholder =
+            "Paste the text you want to summarize here...";
+
+        button.innerHTML =
+            "Summarize";
+    }
+
+
+    else if (mode === "roadmap") {
+
+        title.innerHTML =
+            "🗺️ Learning Roadmap";
+
+        description.innerHTML =
+            "Enter a subject and get a structured learning path.";
+
+        question.placeholder =
+            "Example: Create a learning roadmap for SQL.";
+
+        button.innerHTML =
+            "Generate Roadmap";
+    }
+
+}
+
+
+async function askQuestion() {
+
+    const question =
+        document.getElementById("question").value;
+
+    const answerBox =
+        document.getElementById("answer");
+
+
+    if (!question.trim()) {
+
+        answerBox.innerHTML =
+            "⚠️ Please enter something first.";
+
+        return;
+    }
+
+
+    answerBox.innerHTML =
+        "⏳ EduGenie is thinking...";
+
+
+    let endpoint = "/ask";
+
+
+    if (currentMode === "explain") {
+
+        endpoint = "/explain";
+
+    }
+
+
+    else if (currentMode === "quiz") {
+
+        endpoint = "/quiz";
+
+    }
+
+
+    else if (currentMode === "summary") {
+
+        endpoint = "/summarize";
+
+    }
+
+    else if (currentMode === "roadmap") {
+
+    endpoint = "/roadmap";
+
+}
+
+
+
+    try {
+
+        const response =
+            await fetch(endpoint, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    question: question
+                })
+
+            });
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server returned status " +
+                response.status
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        answerBox.innerHTML =
+            data.answer.replace(/\n/g, "<br>");
+
+
+    }
+
+
+    catch (error) {
+
+        console.error(
+            "EduGenie Error:",
+            error
+        );
+
+
+        answerBox.innerHTML =
+            "❌ Error: " +
+            error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
