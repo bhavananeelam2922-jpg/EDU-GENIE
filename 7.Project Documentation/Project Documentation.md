@@ -4,13 +4,13 @@
 
 EduGenie is a Google Gemini-powered Generative AI learning assistant developed to support students in their learning activities.
 
-The application provides an interactive web interface through which students can ask educational questions, generate quizzes, request concept explanations, and summarize educational content.
+The application provides an interactive web interface through which students can ask educational questions, receive concept explanations, generate quizzes, summarize educational content, and create structured learning roadmaps.
 
 The project combines a FastAPI backend, web-based frontend, and Google Gemini Generative AI capabilities to provide an interactive learning experience.
 
 ## 7.2 Problem Statement
 
-Students often depend on multiple resources to understand concepts, practice questions, and summarize study material. Finding suitable explanations and practice material can take time.
+Students often depend on multiple resources to understand concepts, practice questions, summarize study material, and plan their learning journey. Finding suitable explanations and practice material can take time.
 
 EduGenie aims to provide a single AI-powered learning assistant where students can interact with Generative AI and obtain educational assistance based on their requirements.
 
@@ -21,15 +21,14 @@ The main objectives of EduGenie are:
 * To develop an AI-powered learning assistant.
 * To provide students with quick educational assistance.
 * To allow users to ask questions and receive AI-generated responses.
-* To generate quizzes for learning and practice.
 * To provide explanations of educational concepts.
+* To generate quizzes for learning and practice.
 * To summarize educational content.
+* To generate structured learning roadmaps.
 * To provide a simple and user-friendly interface.
 * To demonstrate the practical use of Google Gemini Generative AI.
 
 ## 7.4 Technologies Used
-
-The project uses the following technologies:
 
 | Technology         | Purpose                 |
 | ------------------ | ----------------------- |
@@ -63,7 +62,7 @@ The major components of EduGenie communicate through the following architecture:
                            ▼
                 ┌─────────────────────┐
                 │    FastAPI Backend  │
-                │      Python         │
+                │       Python        │
                 └──────────┬──────────┘
                            │
                            ▼
@@ -90,25 +89,25 @@ The major components of EduGenie communicate through the following architecture:
 
 ## 7.6 Main Features
 
-### Question and Answer
+### 1. Question and Answer
 
-The user can enter an educational question and receive an AI-generated response.
+Students can enter educational questions and receive AI-generated responses. This feature provides conversational assistance for understanding learning topics.
 
-### Quiz Generation
+### 2. Concept Explanation
 
-The application can generate quiz questions based on a requested educational topic, helping students practice their knowledge.
+Students can enter an educational concept and receive an AI-generated explanation designed to make the topic easier to understand.
 
-### Concept Explanation
+### 3. Quiz Generation
 
-Students can request explanations of educational concepts through the AI assistant.
+The application can generate quiz questions based on a requested educational topic, helping students practice and evaluate their understanding.
 
-### Content Summarization
+### 4. Content Summarization
 
-The application can summarize educational content and present the important information in a concise format.
+EduGenie can summarize provided educational content and present the important information in a shorter and easier-to-review format.
 
-### User-Friendly Interface
+### 5. Roadmap Generation
 
-The web interface provides simple controls that allow students to interact with the learning assistant.
+EduGenie can generate a structured learning roadmap for a selected topic. The roadmap organizes the learning journey progressively and helps students understand which concepts to learn and in what order.
 
 ## 7.7 How the System Works
 
@@ -116,14 +115,14 @@ The general working process of EduGenie is:
 
 1. The student opens the EduGenie application.
 2. The student selects a required learning feature.
-3. The student enters a question, topic, or content.
+3. The student enters a question, topic, or educational content.
 4. The frontend sends the request to the FastAPI backend.
 5. The backend processes the request.
 6. The request is sent to Google Gemini through the Google GenAI SDK.
 7. Gemini generates the requested response.
-8. The backend receives the response.
-9. The generated result is displayed on the frontend.
-10. The student can use the generated information for learning and practice.
+8. The backend receives the generated response.
+9. The generated result is returned to the frontend.
+10. The student views the result through the EduGenie interface.
 
 ## 7.8 Project Structure
 
@@ -135,10 +134,13 @@ EDU-GENIE/
 ├── main.py
 ├── requirements.txt
 ├── test_gemini.py
+│
 ├── templates/
 │   └── index.html
+│
 ├── static/
 │   └── frontend resources
+│
 └── README.md
 ```
 
@@ -191,9 +193,10 @@ Testing included:
 * Frontend testing
 * Backend endpoint testing
 * Question and Answer testing
-* Quiz generation testing
-* Concept explanation testing
-* Content summarization testing
+* Concept Explanation testing
+* Quiz Generation testing
+* Roadmap Generation testing
+* Content Summarization testing
 * Gemini integration testing
 * Final working model verification
 
@@ -219,7 +222,9 @@ The project demonstrates the practical integration of:
 * Simple and user-friendly interface.
 * Provides AI-powered educational assistance.
 * Supports multiple learning activities.
-* Reduces the need to search multiple resources for basic learning assistance.
+* Provides question answering and concept explanations.
+* Supports quiz generation and content summarization.
+* Provides structured learning roadmaps.
 * Demonstrates practical use of Generative AI.
 * Can be extended with additional educational features.
 * Uses a lightweight web application architecture.
@@ -258,7 +263,8 @@ The following project evidence was prepared as part of the submission:
 * Testing evidence
 * Project demonstration video
 * GitHub repository
-* README documentation
+* Project README
+* Eight-phase project documentation
 
 These materials demonstrate the implementation, testing, and working status of the EduGenie application.
 
@@ -269,4 +275,3 @@ EduGenie demonstrates how Generative AI can be integrated into an educational ap
 The project successfully combines Google Gemini with a FastAPI backend and a web-based frontend to create an interactive learning assistant.
 
 The completed working model, testing results, documentation, GitHub repository, screenshots, and demonstration video provide evidence of the project implementation and completion.
-
