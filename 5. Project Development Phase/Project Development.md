@@ -2,7 +2,7 @@
 
 ## 5.1 Development Overview
 
-EduGenie is a Google Gemini-powered Generative AI learning assistant developed as a web-based application. The application is designed to help students with learning activities such as asking questions, generating quizzes, explaining concepts, and summarizing educational content.
+EduGenie is a Google Gemini-powered Generative AI learning assistant developed as a web-based application. The application is designed to help students with learning activities such as asking questions, explaining concepts, generating quizzes, summarizing educational content, and creating structured learning roadmaps.
 
 The development phase focused on implementing the planned system using a lightweight backend, a simple web interface, and Google Gemini Generative AI capabilities.
 
@@ -29,19 +29,19 @@ Python was used for the backend implementation, while FastAPI was used to create
 
 ## 5.3 Technologies Used
 
-| Technology         | Purpose                                    |
-| ------------------ | ------------------------------------------ |
-| Python             | Backend programming and application logic  |
-| FastAPI            | Building backend APIs                      |
-| Google Gemini      | Generative AI capabilities                 |
-| Google GenAI SDK   | Connecting the application with Gemini     |
-| HTML               | Creating the frontend structure            |
-| CSS                | Styling the user interface                 |
-| Jinja2             | Rendering HTML templates                   |
-| Uvicorn            | Running the FastAPI server                 |
-| Git                | Version control                            |
-| GitHub             | Source-code hosting and project management |
-| Visual Studio Code | Development environment                    |
+| Technology         | Purpose                                   |
+| ------------------ | ----------------------------------------- |
+| Python             | Backend programming and application logic |
+| FastAPI            | Building backend APIs                     |
+| Google Gemini      | Generative AI capabilities                |
+| Google GenAI SDK   | Connecting the application with Gemini    |
+| HTML               | Creating the frontend structure           |
+| CSS                | Styling the user interface                |
+| Jinja2             | Rendering HTML templates                  |
+| Uvicorn            | Running the FastAPI application           |
+| Git                | Version control                           |
+| GitHub             | Source-code hosting                       |
+| Visual Studio Code | Development environment                   |
 
 ## 5.4 Backend Development
 
@@ -52,9 +52,10 @@ FastAPI manages the communication between the frontend interface and the Generat
 The backend provides functionality for different learning operations, including:
 
 * Asking educational questions
+* Explaining educational concepts
 * Generating quizzes
-* Explaining concepts
-* Summarizing content
+* Summarizing educational content
+* Generating structured learning roadmaps
 * Processing user inputs and returning AI-generated responses
 
 The backend also handles communication with the Google Gemini model through the Google GenAI SDK.
@@ -85,21 +86,21 @@ The integration enables EduGenie to provide dynamic responses instead of relying
 
 Students can enter an educational question and receive an AI-generated response. This feature can be used to understand concepts and obtain explanations in a conversational manner.
 
-### 2. Quiz Generation
+### 2. Concept Explanation
+
+EduGenie can provide explanations for educational concepts in a simple and understandable format. Students can enter a concept and receive an AI-generated explanation.
+
+### 3. Quiz Generation
 
 EduGenie can generate quiz questions based on the user's requested topic. This helps students practice their understanding of different subjects.
-
-### 3. Concept Explanation
-
-The application can provide explanations for educational concepts in a simple and understandable format.
 
 ### 4. Content Summarization
 
 EduGenie can summarize provided educational content and present the important information in a shorter form.
 
-### 5. User-Friendly Interface
+### 5. Roadmap Generation
 
-The application provides a simple web interface through which students can access the available learning features without requiring advanced technical knowledge.
+EduGenie can generate a structured learning roadmap for a selected topic. The roadmap organizes the learning journey progressively, helping students understand which concepts to learn and in what order.
 
 ## 5.8 Application Workflow
 
@@ -120,7 +121,7 @@ The overall workflow of EduGenie is:
 
 The main project components include:
 
-```text
+```text id="sg3j4y"
 EDU-GENIE/
 │
 ├── main.py
@@ -158,7 +159,7 @@ The development phase resulted in a functional EduGenie Generative AI learning a
 
 The completed application provides students with AI-powered educational assistance through a web interface. The system successfully combines a FastAPI backend, web frontend, and Google Gemini Generative AI capabilities.
 
-The working application was executed and verified locally before proceeding to the testing and documentation phases.
+The five major learning features—Question and Answer, Concept Explanation, Quiz Generation, Content Summarization, and Roadmap Generation—were implemented as part of the working model.
 
 ## 5.12 Development Evidence
 
@@ -170,5 +171,3 @@ The following evidence was collected during the development of EduGenie:
 * Final project demonstration video
 * GitHub repository containing the project source code
 * Project README containing setup and usage information
-
-These materials provide evidence that the planned EduGenie application was implemented and successfully demonstrated.

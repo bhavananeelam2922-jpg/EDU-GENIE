@@ -37,18 +37,19 @@ The application was tested in a local development environment.
 
 Functional testing was performed to verify whether the major features of EduGenie produced the expected results.
 
-| Test Case | Feature Tested            | Expected Result                                      | Result |
-| --------- | ------------------------- | ---------------------------------------------------- | ------ |
-| TC01      | Application Startup       | Application should start successfully                | Pass   |
-| TC02      | Home Page                 | EduGenie interface should load correctly             | Pass   |
-| TC03      | Question & Answer         | AI should generate a relevant response               | Pass   |
-| TC04      | Quiz Generation           | AI should generate quiz questions                    | Pass   |
-| TC05      | Concept Explanation       | AI should provide an explanation                     | Pass   |
-| TC06      | Content Summarization     | AI should generate a summary                         | Pass   |
-| TC07      | Frontend Interaction      | User should be able to submit requests               | Pass   |
-| TC08      | Backend API Communication | Requests should reach the backend successfully       | Pass   |
-| TC09      | Gemini Integration        | Gemini should process valid requests                 | Pass   |
-| TC10      | Final Working Model       | Application should perform the implemented functions | Pass   |
+| Test Case | Feature Tested            | Expected Result                                                          | Result |
+| --------- | ------------------------- | ------------------------------------------------------------------------ | ------ |
+| TC01      | Application Startup       | Application should start successfully                                    | Pass   |
+| TC02      | Home Page                 | EduGenie interface should load correctly                                 | Pass   |
+| TC03      | Question & Answer         | AI should generate a relevant response                                   | Pass   |
+| TC04      | Quiz Generation           | AI should generate quiz questions                                        | Pass   |
+| TC05      | Roadmap Generation        | AI should generate a structured learning roadmap for the requested topic | Pass   |
+| TC06      | Concept Explanation       | AI should provide an explanation                                         | Pass   |
+| TC07      | Content Summarization     | AI should generate a summary                                             | Pass   |
+| TC08      | Frontend Interaction      | User should be able to submit requests                                   | Pass   |
+| TC09      | Backend API Communication | Requests should reach the backend successfully                           | Pass   |
+| TC10      | Gemini Integration        | Gemini should process valid requests                                     | Pass   |
+| TC11      | Final Working Model       | Application should perform the implemented functions                     | Pass   |
 
 ## 6.5 Application Startup Testing
 
@@ -84,11 +85,23 @@ The request was processed by the backend and sent to Google Gemini for generatin
 
 **Expected Result:** The system should generate quiz questions related to the requested topic.
 
-**Actual Result:** The quiz generation feature was tested through the application and the working model was verified.
+**Actual Result:** The Quiz Generation feature was tested through the application and the working model was verified.
 
 **Status:** Pass
 
-## 6.8 Concept Explanation Testing
+## 6.8 Roadmap Generation Testing
+
+The Roadmap Generation feature was tested by providing an educational topic through the EduGenie interface.
+
+The system processes the requested topic and generates a structured learning roadmap to help organize the learning process progressively.
+
+**Expected Result:** The system should generate a structured roadmap relevant to the requested topic.
+
+**Actual Result:** The Roadmap Generation functionality was tested successfully through the working application.
+
+**Status:** Pass
+
+## 6.9 Concept Explanation Testing
 
 The Concept Explanation functionality was tested by submitting an educational concept through the interface.
 
@@ -100,9 +113,9 @@ The backend processed the request and generated an explanation using the Gemini 
 
 **Status:** Pass
 
-## 6.9 Content Summarization Testing
+## 6.10 Content Summarization Testing
 
-The summarization functionality was tested by providing educational content to the application.
+The Content Summarization functionality was tested by providing educational content to the application.
 
 The content was processed and sent to the Generative AI model for summarization.
 
@@ -112,7 +125,7 @@ The content was processed and sent to the Generative AI model for summarization.
 
 **Status:** Pass
 
-## 6.10 Error Handling and Debugging
+## 6.11 Error Handling and Debugging
 
 During development and testing, some application errors were encountered while testing certain backend functions.
 
@@ -122,7 +135,7 @@ After making the necessary corrections, the affected functionality was tested ag
 
 This debugging process helped improve the reliability of the final working model.
 
-## 6.11 Integration Testing
+## 6.12 Integration Testing
 
 Integration testing was performed to verify communication between the major components of EduGenie.
 
@@ -152,7 +165,7 @@ The integration testing confirmed that the frontend, backend, and Generative AI 
 
 **Status:** Pass
 
-## 6.12 Final Testing Result
+## 6.13 Final Testing Result
 
 The final EduGenie application was tested using the implemented learning features.
 
@@ -160,7 +173,7 @@ The major application functions were verified through the working model, screens
 
 The testing process confirmed that the final application was functioning as intended and was ready for documentation and demonstration.
 
-## 6.13 Testing Evidence
+## 6.14 Testing Evidence
 
 The following testing evidence was collected:
 
@@ -173,10 +186,12 @@ The following testing evidence was collected:
 
 These materials provide evidence of the testing and successful execution of the EduGenie application.
 
-## 6.14 Conclusion
+## 6.15 Conclusion
 
 The testing phase confirmed that EduGenie successfully integrates its frontend, FastAPI backend, and Google Gemini Generative AI functionality.
 
-The major learning features were tested and verified using the completed working model. Issues identified during development were debugged and resolved before final submission.
+The major learning features, including Question and Answer, Quiz Generation, Roadmap Generation, Concept Explanation, and Content Summarization, were tested and verified using the completed working model.
+
+Issues identified during development were debugged and resolved before final submission.
 
 Therefore, the EduGenie application was considered ready for the documentation and demonstration phases.
