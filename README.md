@@ -65,3 +65,8 @@ EduGenie/
 └── static/
     └── css/
         └── style.css
+        ## 🎥 Project Demonstration Video
+
+The complete EduGenie project demonstration video is available below:
+
+🔗 [View EduGenie Demo Video](https://drive.google.com/file/d/1CYCFGFtE7OUE6niBSL2cs9jDQeTY4Zd3/view?usp=sharing)
